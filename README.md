@@ -54,18 +54,19 @@ Push 后 GitHub Actions 会自动构建和部署，30 秒左右就能在线上�
 
 ```
 personal-site/
-├── hugo.yaml              ← 网站配置文件
+├── hugo.yaml                   ← 网站配置文件（个人信息、顶部导航栏、社交图标）
 ├── assets/
-│   └── images/
-│       └── avatar.jpg     ← 头像图片
-│   └── css/extended/
-│       └── custom.css     ← 自定义样式
+│   ├── images/avatar.jpg       ← 首页头像
+│   └── css/extended/custom.css ← 工程作品集自定义样式（亮/暗自适应）
+├── static/
+│   ├── images/                 ← 项目高清实拍与实验波形图
+│   └── videos/                 ← 轮腿上下台阶嵌入式演示视频
 ├── content/
-│   ├── about/_index.md    ← "关于"页面
-│   └── projects/_index.md ← "项目"页面
-├── archetypes/default.md  ← 新文章模板
-├── themes/PaperMod/       ← 主题文件（不要改这里）
-└── .github/workflows/     ← 自动部署脚本
+│   ├── about/_index.md         ← "关于"页面（技术栈矩阵与联系方式）
+│   └── projects/_index.md      ← "项目"页面（同时嵌入首页展示）
+├── layouts/index.html          ← 首页布局（Profile + 项目精选流）
+├── themes/PaperMod/            ← 主题文件（不要改这里）
+└── .github/workflows/          ← GitHub Actions 自动构建部署脚本
 ```
 
 ---

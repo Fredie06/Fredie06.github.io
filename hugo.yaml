@@ -1,6 +1,6 @@
 baseURL: https://fredie06.github.io/
 locale: zh-cn
-title: Fredie06
+title: 任奕博 · Fredie06
 theme: PaperMod
 
 markup:
@@ -8,22 +8,36 @@ markup:
     renderer:
       unsafe: true
 
-params:
-  defaultTheme: auto
-  disableThemeToggle: false
+menu:
+  main:
+    - identifier: projects
+      name: 项目
+      url: /#projects
+      weight: 10
+    - identifier: timeline
+      name: 时间轴
+      url: /#timeline
+      weight: 20
+    - identifier: skills
+      name: 技术栈
+      url: /#skills
+      weight: 30
+    - identifier: zhihu
+      name: 知乎
+      url: https://www.zhihu.com/people/benstong-
+      weight: 40
+    - identifier: github
+      name: GitHub
+      url: https://github.com/Fredie06
+      weight: 50
 
-  socialIcons:
-    - name: email
-      url: "mailto:ryb1424276506@163.com"
-    - name: github
-      url: "https://github.com/Fredie06"
-    - name: zhihu
-      url: "https://www.zhihu.com/people/benstong-"
-    - name: bilibili
-      url: "https://space.bilibili.com/266929646"
-    - name: git
-      url: "https://gitee.com/fredagain1206"
-      title: Gitee
+params:
+  defaultTheme: light
+  disableThemeToggle: false
+  description: "任奕博 (Fredie06) · 哈尔滨工业大学（威海）机器人工程 · 机器人运动控制"
+
+  label:
+    text: "Fredie06"
 
   ShowReadingTime: false
   ShowShareButtons: false
@@ -32,15 +46,3 @@ params:
   ShowCodeCopyButtons: true
   ShowToc: false
   ShowFullTextinRSS: true
-
-  profileMode:
-    enabled: true
-    imageUrl: images/avatar.jpg
-    imageTitle: Fredie06
-    title: "Hi, I'm Fredie06"
-    subtitle: >
-      弗雷德再次
-
-      哈工大（威海）机器人工程大一本科生 · RoboMaster HERO 战队
-
-      嵌入式控制 + 运动控制
