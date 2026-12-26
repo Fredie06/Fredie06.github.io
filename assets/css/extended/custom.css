@@ -1,37 +1,45 @@
-/* ===== Clean Neutral Precision Portfolio — Fredie06 ===== */
+/* ===== Google Material Design 3 Blue (Light Sky + Deep Cobalt) — Fredie06 ===== */
 
 :root {
   --nav-width: 1024px;
   --main-width: 1024px;
-  --canvas: #F4F5F7;
+  --canvas: #F7FAFD;
   --surface: #FFFFFF;
-  --surface-subtle: #F8F9FB;
-  --ink: #18181B;
-  --muted: #52525B;
-  --subtle: #71717A;
-  --rule: #E4E4E7;
-  --accent: #0078D4;
-  --accent-soft: #EFF6FF;
-  --accent-border: rgba(0, 120, 212, 0.35);
-  --grid-line: rgba(24, 24, 27, 0.055);
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
-  --shadow-hover: 0 10px 26px rgba(0, 0, 0, 0.07);
+  --surface-tonal: #EFF5FC;
+  --surface-subtle: #E6F0FB;
+  --surface-high: #D9E8FA;
+  --ink: #111827;
+  --muted: #475569;
+  --subtle: #64748B;
+  --rule: #D8E4F2;
+  --accent: #0B57D0;
+  --accent-soft: #D3E3FD;
+  --on-accent-soft: #041E49;
+  --accent-border: rgba(11, 87, 208, 0.24);
+  --tertiary-soft: #C2E7FF;
+  --grid-line: rgba(11, 87, 208, 0.055);
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(11, 87, 208, 0.04);
+  --shadow-hover: 0 10px 26px rgba(11, 87, 208, 0.11);
 }
 
 [data-theme="dark"] {
-  --canvas: #121215;
-  --surface: #1A1A1F;
-  --surface-subtle: #222228;
-  --ink: #F4F4F5;
-  --muted: #A1A1AA;
-  --subtle: #71717A;
-  --rule: #2A2A32;
-  --accent: #3B82F6;
-  --accent-soft: rgba(59, 130, 246, 0.12);
-  --accent-border: rgba(59, 130, 246, 0.42);
-  --grid-line: rgba(255, 255, 255, 0.055);
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.25);
-  --shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.42);
+  --canvas: #0F141B;
+  --surface: #171D26;
+  --surface-tonal: #131922;
+  --surface-subtle: #1F2937;
+  --surface-high: #283548;
+  --ink: #E2E8F0;
+  --muted: #B6C2D1;
+  --subtle: #8B9BB0;
+  --rule: #2A3647;
+  --accent: #A8C7FA;
+  --accent-soft: #0842A0;
+  --on-accent-soft: #D3E3FD;
+  --accent-border: rgba(168, 199, 250, 0.30);
+  --tertiary-soft: #004A77;
+  --grid-line: rgba(168, 199, 250, 0.052);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.28);
+  --shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.48);
 }
 
 html {
@@ -80,15 +88,15 @@ body::before {
   }
 }
 
-/* ===== Sticky Frosted Header ===== */
+/* ===== Sticky Frosted Header (M3 Tonal Pill Navigation) ===== */
 .header {
   position: sticky;
   top: 0;
   z-index: 1000;
-  height: 56px;
-  background: color-mix(in srgb, var(--canvas) 86%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  height: 60px;
+  background: color-mix(in srgb, var(--canvas) 88%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--rule);
 }
 
@@ -117,58 +125,71 @@ body::before {
 
 .menu {
   overflow: visible;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
-.menu a {
+.menu a,
+#menu a {
+  display: inline-flex;
+  align-items: center;
   position: relative;
+  height: auto !important;
+  line-height: 1.25 !important;
   font-size: 0.88rem;
+  font-weight: 550;
   color: var(--muted);
-  transition: color 0.16s ease;
+  padding: 7px 14px;
+  margin: 0 !important;
+  border-radius: 999px;
+  transition: background 0.2s cubic-bezier(0.2, 0, 0, 1), color 0.2s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .menu a:hover,
-.menu a.is-active {
-  color: var(--accent);
+#menu a:hover {
+  background: var(--surface-subtle);
+  color: var(--ink);
 }
 
-.menu a.is-active::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -2px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--accent);
+.menu a.is-active,
+#menu a.is-active {
+  background: var(--accent-soft);
+  color: var(--on-accent-soft);
+  font-weight: 650;
 }
 
-/* ===== Architectural 2-Column Bento Hero ===== */
+/* ===== Full-Width Single M3 Profile Card ===== */
 .bento-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.95fr);
-  gap: 16px;
-  padding: 28px 0 22px;
+  display: block;
+  padding: 26px 0 20px;
 }
 
-.bento-profile,
-.bento-specs {
+.bento-profile {
   background: var(--surface);
   border: 1px solid var(--rule);
-  border-radius: 14px;
-  padding: 22px 24px;
+  border-radius: 24px;
+  padding: 24px 28px;
   box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: nowrap;
 }
 
 .hero-top-row {
   display: flex;
   align-items: center;
   gap: 18px;
+  flex: 1;
+  min-width: 0;
 }
 
 .hero-avatar {
   width: 80px;
   height: 80px;
-  border-radius: 16px;
+  border-radius: 22px;
   object-fit: cover;
   border: 1px solid var(--rule);
   background: #ffffff;
@@ -204,94 +225,58 @@ body::before {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 18px;
+  margin-top: 0;
+  flex-shrink: 0;
 }
 
 .contact-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 12px;
-  border-radius: 8px;
+  padding: 7px 15px;
+  border-radius: 999px;
   background: var(--surface-subtle);
-  border: 1px solid var(--rule);
+  border: 1px solid transparent;
   font-size: 0.82rem;
   font-weight: 550;
   color: var(--ink);
   text-decoration: none;
-  transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+  transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .contact-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: transparent;
+  color: var(--on-accent-soft);
   background: var(--accent-soft);
   transform: translateY(-1px);
 }
 
-/* Right Bento Card: Real Hardware Specs at a Glance */
-.bento-specs {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 12px 22px;
-}
-
-.spec-row {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 12px 0;
-  border-top: 1px solid var(--rule);
-}
-
-.spec-row:first-child {
-  border-top: none;
-}
-
-.spec-k {
-  font-size: 0.74rem;
-  font-weight: 600;
-  color: var(--subtle);
-}
-
-.spec-v {
-  font-size: 0.88rem;
-  color: var(--muted);
-  line-height: 1.45;
-}
-
-.spec-v strong {
-  color: var(--ink);
-  font-weight: 680;
-}
-
-/* ===== Swiss Rail Sections & Restrained Reveal ===== */
+/* ===== Centered M3 Sections & Restrained Reveal ===== */
 .rail-section {
-  display: grid;
-  grid-template-columns: 104px minmax(0, 1fr);
-  gap: 28px;
-  padding: 34px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 28px 0;
   border-top: 1px solid var(--rule);
   scroll-margin-top: 72px;
 }
 
 .rail-head h2 {
-  margin: 4px 0 0 !important;
-  font-size: 0.94rem;
-  font-weight: 700;
+  margin: 0 !important;
+  font-size: 1.05rem;
+  font-weight: 750;
   color: var(--ink);
-  letter-spacing: 0.02em;
+  letter-spacing: -0.01em;
 }
 
 .rail-head h2::after {
   content: "";
   display: block;
-  width: 20px;
-  height: 2px;
-  border-radius: 2px;
+  width: 24px;
+  height: 3px;
+  border-radius: 999px;
   background: var(--accent);
-  margin-top: 7px;
+  margin-top: 6px;
 }
 
 .reveal {
@@ -315,11 +300,11 @@ body::before {
 .work-card {
   background: var(--surface);
   border: 1px solid var(--rule);
-  border-radius: 14px;
+  border-radius: 24px;
   padding: 20px 22px;
   box-shadow: var(--shadow-sm);
   scroll-margin-top: 84px;
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1), border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .work-card:hover {
@@ -365,12 +350,12 @@ body::before {
 
 .metric-chip {
   font-size: 0.74rem;
-  font-weight: 600;
-  color: var(--accent);
+  font-weight: 650;
+  color: var(--on-accent-soft);
   background: var(--accent-soft);
-  border: 1px solid var(--accent-border);
-  border-radius: 6px;
-  padding: 2px 8px;
+  border: none;
+  border-radius: 999px;
+  padding: 3px 11px;
   line-height: 1.4;
 }
 
@@ -384,11 +369,11 @@ body::before {
 .work-tag {
   font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
   font-size: 0.72rem;
-  color: var(--subtle);
-  background: var(--surface-subtle);
+  color: var(--muted);
+  background: var(--surface-tonal);
   border: 1px solid var(--rule);
-  border-radius: 5px;
-  padding: 2px 8px;
+  border-radius: 8px;
+  padding: 2px 9px;
   line-height: 1.35;
 }
 
@@ -427,7 +412,7 @@ body::before {
   position: relative;
   margin: 0 !important;
   overflow: hidden;
-  border-radius: 9px;
+  border-radius: 14px;
   border: 1px solid var(--rule);
   background: #141416;
 }
@@ -457,11 +442,11 @@ body::before {
   position: absolute;
   left: 8px;
   bottom: 8px;
-  padding: 3px 8px;
-  border-radius: 6px;
-  background: rgba(18, 18, 21, 0.74);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(27, 27, 33, 0.74);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   font-size: 0.72rem;
   font-weight: 500;
   color: #f4f4f5;
@@ -516,7 +501,7 @@ body::before {
   font-size: 0.92rem;
   line-height: 1.72;
   color: var(--muted);
-  max-width: 68ch;
+  max-width: none;
 }
 
 .work-card:last-child .work-desc {
@@ -537,7 +522,7 @@ body::before {
 
 .work-card-major .metric-chip {
   font-size: 0.76rem;
-  padding: 3px 9px;
+  padding: 3px 11px;
 }
 
 .post-content .work-card-major .work-desc,
@@ -579,7 +564,7 @@ body::before {
 
 .work-card-minor {
   padding: 16px 18px;
-  border-radius: 12px;
+  border-radius: 18px;
   display: flex;
   flex-direction: column;
 }
@@ -613,8 +598,8 @@ body::before {
 
 .work-card-minor .metric-chip {
   font-size: 0.69rem;
-  padding: 1.5px 7px;
-  border-radius: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
 }
 
 .work-card-minor .work-tags {
@@ -645,29 +630,30 @@ body::before {
 }
 
 .work-actions a {
-  padding: 5px 12px;
-  border-radius: 7px;
+  padding: 7px 15px;
+  border-radius: 999px;
   background: var(--surface-subtle);
-  border: 1px solid var(--rule);
+  border: 1px solid transparent;
   font-size: 0.81rem;
   font-weight: 550;
   color: var(--ink);
   text-decoration: none;
-  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+  transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .work-actions a:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: transparent;
+  color: var(--on-accent-soft);
   background: var(--accent-soft);
+  transform: translateY(-1px);
 }
 
-/* ===== Timeline Rail (Inside Subtle Neutral Card) ===== */
+/* ===== Timeline Rail (Inside M3 Card) ===== */
 .tl-card {
   background: var(--surface);
   border: 1px solid var(--rule);
-  border-radius: 14px;
-  padding: 24px 26px;
+  border-radius: 24px;
+  padding: 26px 28px;
   box-shadow: var(--shadow-sm);
 }
 
@@ -818,21 +804,22 @@ body::before {
 
 .skill-chip {
   display: inline-block;
-  padding: 6px 11px;
+  padding: 7px 14px;
   background: var(--surface);
   border: 1px solid var(--rule);
-  border-radius: 7px;
+  border-radius: 999px;
   font-size: 0.82rem;
+  font-weight: 500;
   line-height: 1.25;
-  color: var(--muted);
+  color: var(--ink);
   box-shadow: var(--shadow-sm);
-  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+  transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .skill-chip:hover {
   background: var(--accent-soft);
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: transparent;
+  color: var(--on-accent-soft);
   transform: translateY(-1px);
 }
 
@@ -917,12 +904,10 @@ body::before {
 
 /* ===== Responsive ===== */
 @media (max-width: 900px) {
-  .bento-hero {
-    grid-template-columns: 1fr;
-  }
-  .rail-section {
-    grid-template-columns: 1fr;
-    gap: 14px;
+  .bento-profile {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
   }
   .work-media-trio,
   .work-media-duo,
