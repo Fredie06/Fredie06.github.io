@@ -5,7 +5,19 @@
     <div class="hero-top-row">
       {{- $avatar := resources.Get "images/avatar.jpg" }}
       {{- if $avatar }}
-      <img src="{{ $avatar.RelPermalink }}" alt="任奕博" class="hero-avatar" width="80" height="80">
+      <div class="avatar-standee" id="avatar-standee" role="button" tabindex="0" aria-label="点击与头像互动">
+        <div class="avatar-bubble" id="avatar-bubble" aria-live="polite"></div>
+        <div class="avatar-card3d" id="avatar-card3d">
+          <div class="avatar-face avatar-front">
+            <img src="{{ $avatar.RelPermalink }}" alt="任奕博" class="hero-avatar" width="88" height="88">
+            <span class="avatar-holo" aria-hidden="true"></span>
+          </div>
+          <div class="avatar-face avatar-back" aria-hidden="true">
+            <span class="avatar-back-tag">HERO '25</span>
+            <span class="avatar-back-id">@Fredie06</span>
+          </div>
+        </div>
+      </div>
       {{- end }}
       <div class="hero-id">
         <h1 class="hero-name">任奕博 <span class="hero-handle">@Fredie06</span></h1>
@@ -107,61 +119,127 @@
     <h2>技术栈</h2>
   </div>
   <div class="rail-body">
-    <div class="skills-grid">
-      <div class="skill-group">
-        <h3>
+    <div class="skills-card">
+      <div class="skill-row">
+        <h3 class="skill-row-title">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+          <span>运动控制</span>
+        </h3>
+        <div class="skill-chips">
+          <span class="skill-chip">PID</span>
+          <span class="skill-chip">LQR</span>
+          <span class="skill-chip">前馈控制</span>
+          <span class="skill-chip">阻抗控制</span>
+          <span class="skill-chip">姿态控制</span>
+        </div>
+      </div>
+
+      <div class="skill-row">
+        <h3 class="skill-row-title">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <span>建模与估计</span>
+        </h3>
+        <div class="skill-chips">
+          <span class="skill-chip">动力学建模</span>
+          <span class="skill-chip">系统辨识</span>
+          <span class="skill-chip">频域分析</span>
+          <span class="skill-chip">Kalman 滤波</span>
+          <span class="skill-chip">AHRS</span>
+        </div>
+      </div>
+
+      <div class="skill-row">
+        <h3 class="skill-row-title">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg>
-          嵌入式系统
+          <span>嵌入式开发</span>
         </h3>
         <div class="skill-chips">
           <span class="skill-chip">C</span>
           <span class="skill-chip">STM32</span>
           <span class="skill-chip">RT-Thread</span>
-          <span class="skill-chip">CAN / FDCAN</span>
+          <span class="skill-chip">CAN</span>
+          <span class="skill-chip">FDCAN</span>
+          <span class="skill-chip">SPI</span>
+          <span class="skill-chip">电机驱动</span>
         </div>
       </div>
 
-      <div class="skill-group">
-        <h3>
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
-          控制与辨识
-        </h3>
-        <div class="skill-chips">
-          <span class="skill-chip">PID / LQR</span>
-          <span class="skill-chip">前馈控制</span>
-          <span class="skill-chip">系统辨识</span>
-          <span class="skill-chip">Kalman / AHRS</span>
-        </div>
-      </div>
-
-      <div class="skill-group">
-        <h3>
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-          执行器与调试
-        </h3>
-        <div class="skill-chips">
-          <span class="skill-chip">M3508 / GM6020</span>
-          <span class="skill-chip">DM4340 (MIT)</span>
-          <span class="skill-chip">J-Link</span>
-          <span class="skill-chip">VOFA+</span>
-        </div>
-      </div>
-
-      <div class="skill-group">
-        <h3>
+      <div class="skill-row">
+        <h3 class="skill-row-title">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-          工具与环境
+          <span>软件与工具链</span>
         </h3>
         <div class="skill-chips">
           <span class="skill-chip">Linux</span>
           <span class="skill-chip">Python</span>
           <span class="skill-chip">MATLAB</span>
-          <span class="skill-chip">SCons / GCC</span>
+          <span class="skill-chip">GCC</span>
+          <span class="skill-chip">SCons</span>
+          <span class="skill-chip">Git</span>
+          <span class="skill-chip">J-Link</span>
         </div>
       </div>
     </div>
   </div>
 </section>
+
+<canvas id="grid-canvas" class="grid-canvas" aria-hidden="true"></canvas>
+
+{{- $lanyardAvatar := resources.Get "images/avatar.jpg" }}
+<div id="lanyard-layer" class="lanyard-layer" aria-hidden="true">
+  <canvas id="lanyard-canvas" class="lanyard-canvas"></canvas>
+  <div id="lanyard-badge" class="lanyard-badge" title="拖住工牌甩一甩 · 双击翻面">
+    <div id="lanyard-inner" class="lanyard-inner">
+      <div class="lanyard-face lanyard-front">
+        <span class="lanyard-slot"></span>
+        <span class="lanyard-clip-ring"></span>
+        {{- if $lanyardAvatar }}
+        <img src="{{ $lanyardAvatar.RelPermalink }}" alt="" class="lanyard-avatar" draggable="false">
+        {{- end }}
+        <div class="lanyard-name">Fredie06</div>
+        <div class="lanyard-sub">HIT(WH) · HERO</div>
+        <div class="lanyard-barcode" aria-hidden="true"></div>
+        <span class="lanyard-glare" id="lanyard-glare"></span>
+      </div>
+      <div class="lanyard-face lanyard-back">
+        <span class="lanyard-slot"></span>
+        <div class="lanyard-back-mark">MOTION</div>
+        <div class="lanyard-back-mark lanyard-back-mark-sub">CONTROL</div>
+        <div class="lanyard-back-url">fredie06.github.io</div>
+        <div class="lanyard-back-year">2025 — 2029</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toy-dock" class="toy-dock" role="region" aria-label="互动小玩具">
+  <button type="button" id="toy-gravity-btn" class="toy-pill-btn" aria-pressed="false" title="点一下让胶囊掉下来（Esc 复原）">
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+    <span id="toy-gravity-label">重力</span>
+  </button>
+
+  <div id="toy-vinyl" class="toy-vinyl" aria-label="迷你黑胶唱片播放器">
+    <div class="vinyl-meta" id="vinyl-meta">
+      <span class="vinyl-title" id="vinyl-title">ten · Fred again..</span>
+      <button type="button" id="vinyl-next" class="vinyl-next-btn" aria-label="切换下一首" title="下一首">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M6 18 14.5 12 6 6v12Zm9.5-12v12H18V6h-2.5Z"/></svg>
+      </button>
+    </div>
+    <button type="button" id="vinyl-disc-btn" class="vinyl-disc-btn" aria-pressed="false" title="点击播放/暂停 · 拖动唱片搓碟变速">
+      <span class="vinyl-disc" id="vinyl-disc">
+        <span class="vinyl-grooves"></span>
+        {{- if $lanyardAvatar }}
+        <img src="{{ $lanyardAvatar.RelPermalink }}" alt="" class="vinyl-label" draggable="false">
+        {{- else }}
+        <span class="vinyl-label"></span>
+        {{- end }}
+        <span class="vinyl-spindle"></span>
+      </span>
+      <span class="vinyl-arm" id="vinyl-arm" aria-hidden="true"></span>
+      <span class="vinyl-dot" aria-hidden="true"></span>
+    </button>
+  </div>
+</div>
 
 <div id="media-lightbox" class="lb-backdrop" role="dialog" aria-modal="true" aria-label="媒体放大预览" hidden>
   <button type="button" id="lb-close" class="lb-close" aria-label="关闭预览">×</button>
@@ -171,6 +249,9 @@
 
 <script>
 (() => {
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isDark = () => document.documentElement.getAttribute('data-theme') === 'dark' || document.body.classList.contains('dark');
+
   /* === 1. Lightbox for Images & Climbing Videos === */
   const lb = document.getElementById('media-lightbox');
   const stage = document.getElementById('lb-stage');
@@ -219,11 +300,9 @@
 
   if (btnClose) btnClose.addEventListener('click', closeLightbox);
   if (lb) lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
 
   /* === 2. Restrained Scroll Reveal === */
   const revealEls = document.querySelectorAll('.reveal');
-  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduced || !('IntersectionObserver' in window)) {
     revealEls.forEach((el) => el.classList.add('is-visible'));
   } else {
@@ -261,6 +340,866 @@
   }
   window.addEventListener('scroll', updateSpy, { passive: true });
   updateSpy();
+
+  /* === 4. Feature 2: Elastic 3D Coordinate Grid + Click Water-Ripple Waves === */
+  const gridCanvas = document.getElementById('grid-canvas');
+  if (gridCanvas && !reduced) {
+    const gctx = gridCanvas.getContext('2d');
+    if (gctx) {
+      document.body.classList.add('has-grid-canvas');
+      const CELL = 32;
+      let vw = 0, vh = 0, dpr = 1, cols = 0, rows = 0;
+      const pointer = { x: -9999, y: -9999, tx: -9999, ty: -9999, active: false };
+      const ripples = [];
+      let gridRaf = 0;
+      let lastIdle = 0;
+
+      function resizeGrid() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        vw = window.innerWidth;
+        vh = window.innerHeight;
+        gridCanvas.width = Math.ceil(vw * dpr);
+        gridCanvas.height = Math.ceil(vh * dpr);
+        gridCanvas.style.width = vw + 'px';
+        gridCanvas.style.height = vh + 'px';
+        gctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        cols = Math.ceil(vw / CELL) + 2;
+        rows = Math.ceil(vh / CELL) + 2;
+        scheduleGrid();
+      }
+
+      function computePoint(gx, gy, now) {
+        const bx = (gx - 1) * CELL;
+        const by = (gy - 1) * CELL;
+        let dx = 0, dy = 0, glow = 0;
+
+        if (pointer.active) {
+          const rx = bx - pointer.x;
+          const ry = by - pointer.y;
+          const dist = Math.hypot(rx, ry);
+          if (dist < 170) {
+            const k = (1 - dist / 170);
+            const push = k * k * 9.5;
+            const inv = dist > 0.01 ? 1 / dist : 0;
+            dx += rx * inv * push;
+            dy += ry * inv * push;
+            glow = Math.max(glow, k * k);
+          }
+        }
+
+        for (let i = 0; i < ripples.length; i++) {
+          const w = ripples[i];
+          const age = (now - w.t0) * 0.001;
+          if (age < 0 || age > 1.45) continue;
+          const rx = bx - w.x;
+          const ry = by - w.y;
+          const dist = Math.hypot(rx, ry);
+          const waveR = age * 430;
+          const band = dist - waveR;
+          if (Math.abs(band) < 95) {
+            const env = (1 - age / 1.45) * Math.exp(-(band * band) / 1700);
+            const amp = Math.sin(band * 0.075) * env * 13.0;
+            const inv = dist > 0.01 ? 1 / dist : 0;
+            dx += rx * inv * amp;
+            dy += ry * inv * amp;
+            glow = Math.max(glow, Math.min(1, env * 1.15));
+          }
+        }
+        return [bx + dx, by + dy, glow];
+      }
+
+      function renderGrid(now) {
+        gridRaf = 0;
+        pointer.x += (pointer.tx - pointer.x) * 0.16;
+        pointer.y += (pointer.ty - pointer.y) * 0.16;
+
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          if ((now - ripples[i].t0) * 0.001 > 1.45) ripples.splice(i, 1);
+        }
+
+        gctx.clearRect(0, 0, vw, vh);
+        const dark = isDark();
+        const lineColor = dark ? 'rgba(168,199,250,0.068)' : 'rgba(11,87,208,0.062)';
+        const dotRGB = dark ? '168,199,250' : '11,87,208';
+
+        const pts = new Array(rows * cols);
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            pts[r * cols + c] = computePoint(c, r, now);
+          }
+        }
+
+        gctx.lineWidth = 1;
+        gctx.strokeStyle = lineColor;
+        gctx.beginPath();
+        for (let r = 0; r < rows; r++) {
+          const p0 = pts[r * cols];
+          gctx.moveTo(p0[0], p0[1]);
+          for (let c = 1; c < cols; c++) {
+            const p = pts[r * cols + c];
+            gctx.lineTo(p[0], p[1]);
+          }
+        }
+        for (let c = 0; c < cols; c++) {
+          const p0 = pts[c];
+          gctx.moveTo(p0[0], p0[1]);
+          for (let r = 1; r < rows; r++) {
+            const p = pts[r * cols + c];
+            gctx.lineTo(p[0], p[1]);
+          }
+        }
+        gctx.stroke();
+
+        for (let i = 0; i < pts.length; i++) {
+          const p = pts[i];
+          if (p[2] > 0.05) {
+            gctx.fillStyle = `rgba(${dotRGB},${(p[2] * (dark ? 0.58 : 0.44)).toFixed(3)})`;
+            const rad = 1.1 + p[2] * 2.1;
+            gctx.beginPath();
+            gctx.arc(p[0], p[1], rad, 0, Math.PI * 2);
+            gctx.fill();
+          }
+        }
+
+        const movingPointer = pointer.active && (Math.hypot(pointer.tx - pointer.x, pointer.ty - pointer.y) > 0.35);
+        if (ripples.length > 0 || movingPointer) {
+          lastIdle = now;
+          scheduleGrid();
+        } else if (now - lastIdle < 120 && pointer.active) {
+          scheduleGrid();
+        }
+      }
+
+      function scheduleGrid() {
+        if (!gridRaf) gridRaf = requestAnimationFrame(renderGrid);
+      }
+
+      window.addEventListener('resize', resizeGrid, { passive: true });
+      window.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch') return;
+        pointer.tx = e.clientX;
+        pointer.ty = e.clientY;
+        if (!pointer.active) {
+          pointer.x = e.clientX;
+          pointer.y = e.clientY;
+          pointer.active = true;
+        }
+        lastIdle = performance.now();
+        scheduleGrid();
+      }, { passive: true });
+      document.addEventListener('pointerleave', () => {
+        pointer.active = false;
+        scheduleGrid();
+      });
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('button, a, input, #lanyard-badge, #media-lightbox')) return;
+        ripples.push({ x: e.clientX, y: e.clientY, t0: performance.now() });
+        if (ripples.length > 4) ripples.shift();
+        scheduleGrid();
+      });
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn) themeBtn.addEventListener('click', () => setTimeout(scheduleGrid, 20));
+      resizeGrid();
+    }
+  }
+
+  /* === 5. Feature 3: 3D Acrylic Avatar Standee + Multi-Click Easter Eggs === */
+  const standee = document.getElementById('avatar-standee');
+  const card3d = document.getElementById('avatar-card3d');
+  const bubble = document.getElementById('avatar-bubble');
+  if (standee && card3d && bubble) {
+    let clicks = 0;
+    let flipped = false;
+    let bubbleTimer = 0;
+    const msgs = [
+      'Ciallo～(∠・ω< )⌒★',
+      '再戳一下试试？',
+      '背面被你发现啦！',
+      '又翻回来啦～',
+      '(*^▽^*) 别戳晕了'
+    ];
+
+    function showBubble(text) {
+      bubble.textContent = text;
+      bubble.classList.add('is-shown');
+      clearTimeout(bubbleTimer);
+      bubbleTimer = setTimeout(() => bubble.classList.remove('is-shown'), 1900);
+    }
+
+    function spawnSparks() {
+      if (reduced) return;
+      for (let i = 0; i < 6; i++) {
+        const sp = document.createElement('span');
+        sp.className = 'avatar-spark';
+        const ang = (Math.PI * 2 * i) / 6 + (Math.random() - 0.5) * 0.45;
+        const dist = 42 + Math.random() * 24;
+        sp.style.setProperty('--sx', Math.cos(ang) * dist + 'px');
+        sp.style.setProperty('--sy', Math.sin(ang) * dist + 'px');
+        standee.appendChild(sp);
+        setTimeout(() => sp.remove(), 560);
+      }
+    }
+
+    function triggerAvatarClick() {
+      clicks++;
+      if (clicks === 3 || clicks === 4) {
+        flipped = !flipped;
+        card3d.classList.toggle('is-flipped', flipped);
+        card3d.style.setProperty('--ry', flipped ? '180deg' : '0deg');
+      } else if (clicks > 5 && clicks % 3 === 0) {
+        flipped = !flipped;
+        card3d.classList.toggle('is-flipped', flipped);
+        card3d.style.setProperty('--ry', flipped ? '180deg' : '0deg');
+      }
+      standee.classList.remove('is-bouncing');
+      void standee.offsetWidth;
+      standee.classList.add('is-bouncing');
+      showBubble(msgs[(clicks - 1) % msgs.length]);
+      spawnSparks();
+    }
+
+    standee.addEventListener('pointermove', (e) => {
+      if (reduced) return;
+      const r = standee.getBoundingClientRect();
+      const nx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
+      const ny = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
+      card3d.style.setProperty('--rx', (-ny * 16).toFixed(2) + 'deg');
+      card3d.style.setProperty('--ry', ((flipped ? 180 : 0) + nx * 16).toFixed(2) + 'deg');
+      card3d.style.setProperty('--mx', ((nx + 1) * 50).toFixed(1) + '%');
+      card3d.style.setProperty('--my', ((ny + 1) * 50).toFixed(1) + '%');
+    });
+    standee.addEventListener('pointerleave', () => {
+      card3d.style.setProperty('--rx', '0deg');
+      card3d.style.setProperty('--ry', flipped ? '180deg' : '0deg');
+      card3d.style.setProperty('--mx', '30%');
+      card3d.style.setProperty('--my', '20%');
+    });
+    standee.addEventListener('click', (e) => {
+      e.stopPropagation();
+      triggerAvatarClick();
+    });
+    standee.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        triggerAvatarClick();
+      }
+    });
+  }
+
+  /* === 6. Feature 1: Draggable 3D Physics Lanyard Badge (>= 1320px Desktop Margin) === */
+  const lyrLayer = document.getElementById('lanyard-layer');
+  const lyrCanvas = document.getElementById('lanyard-canvas');
+  const lyrBadge = document.getElementById('lanyard-badge');
+  const lyrInner = document.getElementById('lanyard-inner');
+  const lyrGlare = document.getElementById('lanyard-glare');
+
+  if (lyrLayer && lyrCanvas && lyrBadge && lyrInner && !reduced) {
+    const lctx = lyrCanvas.getContext('2d');
+    const N = 8;
+    const SEG = 15;
+    const nodes = [];
+    let anchor = { x: window.innerWidth - 94, y: 58 };
+    let lyrRaf = 0;
+    let dragging = false;
+    let dragOff = { x: 0, y: 0 };
+    let lastPtr = { x: 0, y: 0 };
+    let spinY = 0, spinVy = 0, targetFlip = 0, tiltX = 0;
+    let lyrActive = false;
+
+    function initLanyardNodes(kick) {
+      nodes.length = 0;
+      for (let i = 0; i < N; i++) {
+        nodes.push({
+          x: anchor.x + (kick ? i * 6 : 0),
+          y: anchor.y + i * SEG,
+          ox: anchor.x + (kick ? i * 6 - 14 : 0),
+          oy: anchor.y + i * SEG
+        });
+      }
+    }
+
+    function resizeLanyard() {
+      lyrActive = window.innerWidth >= 1340;
+      lyrLayer.classList.toggle('is-hidden', !lyrActive);
+      if (!lyrActive) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      lyrCanvas.width = Math.ceil(w * dpr);
+      lyrCanvas.height = Math.ceil(h * dpr);
+      lyrCanvas.style.width = w + 'px';
+      lyrCanvas.style.height = h + 'px';
+      lctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      anchor.x = Math.min(w - 70, (w + 1024) * 0.5 + 88);
+      anchor.y = 58;
+      if (!nodes.length) initLanyardNodes(true);
+      else {
+        nodes[0].x = anchor.x;
+        nodes[0].y = anchor.y;
+      }
+      wakeLanyard();
+    }
+
+    function stepLanyard() {
+      lyrRaf = 0;
+      if (!lyrActive) return;
+
+      for (let i = 1; i < N; i++) {
+        const n = nodes[i];
+        if (dragging && i === N - 1) continue;
+        const vx = (n.x - n.ox) * 0.985;
+        const vy = (n.y - n.oy) * 0.985;
+        n.ox = n.x;
+        n.oy = n.y;
+        n.x += vx;
+        n.y += vy + 0.62;
+      }
+
+      nodes[0].x = anchor.x;
+      nodes[0].y = anchor.y;
+
+      for (let iter = 0; iter < 6; iter++) {
+        nodes[0].x = anchor.x;
+        nodes[0].y = anchor.y;
+        for (let i = 0; i < N - 1; i++) {
+          const a = nodes[i];
+          const b = nodes[i + 1];
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const dist = Math.hypot(dx, dy) || 0.001;
+          const diff = (dist - SEG) / dist;
+          if (i === 0) {
+            if (!(dragging && i + 1 === N - 1)) {
+              b.x -= dx * diff;
+              b.y -= dy * diff;
+            }
+          } else if (dragging && i + 1 === N - 1) {
+            a.x += dx * diff;
+            a.y += dy * diff;
+          } else {
+            a.x += dx * diff * 0.5;
+            a.y += dy * diff * 0.5;
+            b.x -= dx * diff * 0.5;
+            b.y -= dy * diff * 0.5;
+          }
+        }
+      }
+
+      const end = nodes[N - 1];
+      const prev = nodes[N - 2];
+      const swingAngle = Math.atan2(end.x - prev.x, end.y - prev.y);
+      const rotZ = -swingAngle * (180 / Math.PI) * 0.72;
+
+      if (!dragging) {
+        const diffFlip = targetFlip - spinY;
+        spinVy += diffFlip * 0.032;
+        spinVy *= 0.88;
+        spinY += spinVy;
+        tiltX += (0 - tiltX) * 0.12;
+      }
+
+      // Draw lanyard strap
+      lctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      const dark = isDark();
+      lctx.lineCap = 'round';
+      lctx.lineJoin = 'round';
+
+      // Soft drop shadow
+      lctx.beginPath();
+      lctx.moveTo(nodes[0].x + 2, nodes[0].y + 3);
+      for (let i = 1; i < N; i++) lctx.lineTo(nodes[i].x + 2, nodes[i].y + 3);
+      lctx.strokeStyle = dark ? 'rgba(0,0,0,0.45)' : 'rgba(11,87,208,0.13)';
+      lctx.lineWidth = 10;
+      lctx.stroke();
+
+      // Strap body
+      lctx.beginPath();
+      lctx.moveTo(nodes[0].x, nodes[0].y);
+      for (let i = 1; i < N; i++) lctx.lineTo(nodes[i].x, nodes[i].y);
+      lctx.strokeStyle = dark ? '#3864B0' : '#0B57D0';
+      lctx.lineWidth = 8.5;
+      lctx.stroke();
+
+      // Center weave highlight stripe
+      lctx.beginPath();
+      lctx.moveTo(nodes[0].x, nodes[0].y);
+      for (let i = 1; i < N; i++) lctx.lineTo(nodes[i].x, nodes[i].y);
+      lctx.strokeStyle = dark ? 'rgba(168,199,250,0.38)' : 'rgba(211,227,253,0.55)';
+      lctx.lineWidth = 2;
+      lctx.setLineDash([5, 5]);
+      lctx.stroke();
+      lctx.setLineDash([]);
+
+      // Top grommet + bottom metallic clasp
+      lctx.fillStyle = dark ? '#A8C7FA' : '#041E49';
+      lctx.beginPath();
+      lctx.arc(anchor.x, anchor.y, 4.5, 0, Math.PI * 2);
+      lctx.fill();
+
+      lctx.fillStyle = dark ? '#CBD5E1' : '#475569';
+      lctx.beginPath();
+      lctx.arc(end.x, end.y, 5, 0, Math.PI * 2);
+      lctx.fill();
+
+      // Position badge card right below clasp
+      lyrBadge.style.transform = `translate3d(${(end.x - 56).toFixed(1)}px, ${(end.y - 2).toFixed(1)}px, 0) rotate(${rotZ.toFixed(2)}deg)`;
+      lyrInner.style.transform = `perspective(720px) rotateX(${tiltX.toFixed(2)}deg) rotateY(${spinY.toFixed(2)}deg)`;
+      if (lyrGlare) {
+        const gShift = 50 + Math.sin(spinY * Math.PI / 180) * 45;
+        lyrGlare.style.background = `radial-gradient(circle at ${gShift.toFixed(1)}% 26%, rgba(255,255,255,0.45), transparent 58%)`;
+      }
+
+      // Auto-sleep when energy decays
+      let energy = Math.abs(spinVy) + Math.abs(targetFlip - spinY) * 0.08 + Math.abs(tiltX) * 0.1;
+      for (let i = 1; i < N; i++) {
+        energy += Math.abs(nodes[i].x - nodes[i].ox) + Math.abs(nodes[i].y - nodes[i].oy);
+      }
+      if (dragging || energy > 0.09) wakeLanyard();
+    }
+
+    function wakeLanyard() {
+      if (!lyrRaf && lyrActive) lyrRaf = requestAnimationFrame(stepLanyard);
+    }
+
+    lyrBadge.addEventListener('pointerdown', (e) => {
+      if (!lyrActive) return;
+      e.preventDefault();
+      e.stopPropagation();
+      dragging = true;
+      lyrBadge.classList.add('is-dragging');
+      lyrBadge.setPointerCapture(e.pointerId);
+      const end = nodes[N - 1];
+      dragOff.x = e.clientX - end.x;
+      dragOff.y = e.clientY - end.y;
+      lastPtr.x = e.clientX;
+      lastPtr.y = e.clientY;
+      wakeLanyard();
+    });
+
+    lyrBadge.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastPtr.x;
+      const dy = e.clientY - lastPtr.y;
+      lastPtr.x = e.clientX;
+      lastPtr.y = e.clientY;
+      const end = nodes[N - 1];
+      end.ox = end.x;
+      end.oy = end.y;
+      end.x = e.clientX - dragOff.x;
+      end.y = e.clientY - dragOff.y;
+      spinVy = Math.max(-24, Math.min(24, dx * 0.85));
+      spinY += spinVy * 0.55;
+      tiltX = Math.max(-22, Math.min(22, dy * 0.9));
+      wakeLanyard();
+    });
+
+    function endBadgeDrag() {
+      if (!dragging) return;
+      dragging = false;
+      lyrBadge.classList.remove('is-dragging');
+      // Snap flip target to nearest 180° face based on current momentum
+      const projected = spinY + spinVy * 6;
+      targetFlip = Math.round(projected / 180) * 180;
+      wakeLanyard();
+    }
+    lyrBadge.addEventListener('pointerup', endBadgeDrag);
+    lyrBadge.addEventListener('pointercancel', endBadgeDrag);
+    lyrBadge.addEventListener('dblclick', (e) => {
+      e.stopPropagation();
+      targetFlip += 180;
+      spinVy = 8;
+      wakeLanyard();
+    });
+
+    window.addEventListener('resize', resizeLanyard, { passive: true });
+    const themeBtn2 = document.getElementById('theme-toggle');
+    if (themeBtn2) themeBtn2.addEventListener('click', () => setTimeout(wakeLanyard, 20));
+    resizeLanyard();
+  }
+
+  /* === 7. Feature 5: One-Click "Gravity" Rigid-Body Physics Switch === */
+  const gravBtn = document.getElementById('toy-gravity-btn');
+  const gravLabel = document.getElementById('toy-gravity-label');
+  let gravActive = false;
+  let gravRaf = 0;
+  let gravBodies = [];
+  let draggedBody = null;
+  let gravLastT = 0;
+
+  function stepGravity(now) {
+    if (!gravActive) return;
+    const dt = Math.min(0.032, (now - gravLastT) * 0.001 || 0.016);
+    gravLastT = now;
+    const W = window.innerWidth;
+    const H = window.innerHeight;
+    const G = 1280;
+
+    for (let i = 0; i < gravBodies.length; i++) {
+      const b = gravBodies[i];
+      if (b === draggedBody) continue;
+      b.vy += G * dt;
+      b.vx *= 0.996;
+      b.x += b.vx * dt;
+      b.y += b.vy * dt;
+      b.ang += b.va * dt;
+      b.va *= 0.99;
+
+      const hw = b.w * 0.5;
+      const hh = b.h * 0.5;
+      if (b.y + hh > H - 10) {
+        b.y = H - 10 - hh;
+        b.vy = -b.vy * 0.54;
+        b.vx *= 0.88;
+        b.va *= 0.82;
+        if (Math.abs(b.vy) < 28) b.vy = 0;
+      }
+      if (b.y - hh < 6) {
+        b.y = 6 + hh;
+        b.vy = -b.vy * 0.45;
+      }
+      if (b.x - hw < 6) {
+        b.x = 6 + hw;
+        b.vx = -b.vx * 0.62;
+      }
+      if (b.x + hw > W - 6) {
+        b.x = W - 6 - hw;
+        b.vx = -b.vx * 0.62;
+      }
+    }
+
+    // Simple pairwise circle-ish collision separation for bouncy piling
+    for (let i = 0; i < gravBodies.length; i++) {
+      const a = gravBodies[i];
+      for (let j = i + 1; j < gravBodies.length; j++) {
+        const b = gravBodies[j];
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const minDist = (a.r + b.r) * 0.82;
+        const dSq = dx * dx + dy * dy;
+        if (dSq > 0.01 && dSq < minDist * minDist) {
+          const d = Math.sqrt(dSq);
+          const nx = dx / d;
+          const ny = dy / d;
+          const ov = (minDist - d) * 0.5;
+          if (a !== draggedBody) { a.x -= nx * ov; a.y -= ny * ov; }
+          if (b !== draggedBody) { b.x += nx * ov; b.y += ny * ov; }
+          const rvx = b.vx - a.vx;
+          const rvy = b.vy - a.vy;
+          const vn = rvx * nx + rvy * ny;
+          if (vn < 0) {
+            const imp = -vn * 0.55;
+            if (a !== draggedBody) { a.vx -= nx * imp; a.vy -= ny * imp; a.va += (Math.random() - 0.5) * 40; }
+            if (b !== draggedBody) { b.vx += nx * imp; b.vy += ny * imp; b.va += (Math.random() - 0.5) * 40; }
+          }
+        }
+      }
+    }
+
+    for (let i = 0; i < gravBodies.length; i++) {
+      const b = gravBodies[i];
+      b.el.style.transform = `translate3d(${(b.x - b.w * 0.5).toFixed(1)}px, ${(b.y - b.h * 0.5).toFixed(1)}px, 0) rotate(${b.ang.toFixed(1)}deg)`;
+    }
+
+    gravRaf = requestAnimationFrame(stepGravity);
+  }
+
+  function startGravity() {
+    if (gravActive) return;
+    const candidates = Array.from(document.querySelectorAll('.contact-btn, .metric-chip, .skill-chip'));
+    const H = window.innerHeight;
+    const W = window.innerWidth;
+    const visible = candidates.filter((el) => {
+      const r = el.getBoundingClientRect();
+      return r.width > 10 && r.height > 10 && r.bottom > 0 && r.top < H && r.right > 0 && r.left < W;
+    }).slice(0, 28);
+
+    const pool = visible.length >= 4 ? visible : candidates.slice(0, 20);
+    if (!pool.length) return;
+
+    gravActive = true;
+    gravBtn.classList.add('is-active');
+    gravBtn.setAttribute('aria-pressed', 'true');
+    if (gravLabel) gravLabel.textContent = '复原';
+
+    gravBodies = pool.map((orig) => {
+      const r = orig.getBoundingClientRect();
+      const clone = orig.cloneNode(true);
+      clone.removeAttribute('id');
+      if (clone.tagName === 'A') clone.setAttribute('href', 'javascript:void(0)');
+      clone.classList.add('gravity-body');
+      clone.style.width = r.width + 'px';
+      clone.style.height = r.height + 'px';
+      clone.style.left = '0px';
+      clone.style.top = '0px';
+      document.body.appendChild(clone);
+      orig.classList.add('is-gravity-ghost');
+
+      const body = {
+        orig,
+        el: clone,
+        ox: r.left + r.width * 0.5,
+        oy: r.top + r.height * 0.5,
+        x: r.left + r.width * 0.5,
+        y: r.top + r.height * 0.5,
+        w: r.width,
+        h: r.height,
+        r: Math.min(r.width, r.height) * 0.62 + r.width * 0.16,
+        vx: (Math.random() - 0.5) * 180,
+        vy: -80 - Math.random() * 140,
+        ang: 0,
+        va: (Math.random() - 0.5) * 140
+      };
+
+      clone.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        draggedBody = body;
+        body.vx = 0; body.vy = 0; body.va = 0;
+        clone.setPointerCapture(e.pointerId);
+        let lx = e.clientX, ly = e.clientY;
+        const onMove = (ev) => {
+          body.vx = (ev.clientX - lx) * 28;
+          body.vy = (ev.clientY - ly) * 28;
+          body.x = ev.clientX;
+          body.y = ev.clientY;
+          lx = ev.clientX; ly = ev.clientY;
+        };
+        const onUp = () => {
+          draggedBody = null;
+          clone.removeEventListener('pointermove', onMove);
+          clone.removeEventListener('pointerup', onUp);
+          clone.removeEventListener('pointercancel', onUp);
+        };
+        clone.addEventListener('pointermove', onMove);
+        clone.addEventListener('pointerup', onUp);
+        clone.addEventListener('pointercancel', onUp);
+      });
+      clone.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); });
+      return body;
+    });
+
+    gravLastT = performance.now();
+    gravRaf = requestAnimationFrame(stepGravity);
+  }
+
+  function restoreGravity() {
+    if (!gravActive) return;
+    gravActive = false;
+    cancelAnimationFrame(gravRaf);
+    draggedBody = null;
+    gravBtn.classList.remove('is-active');
+    gravBtn.setAttribute('aria-pressed', 'false');
+    if (gravLabel) gravLabel.textContent = '重力';
+
+    const list = gravBodies.slice();
+    gravBodies = [];
+    list.forEach((b) => {
+      const target = b.orig.getBoundingClientRect();
+      b.el.style.transition = 'transform 0.46s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.35s ease';
+      b.el.style.transform = `translate3d(${target.left.toFixed(1)}px, ${target.top.toFixed(1)}px, 0) rotate(0deg)`;
+      setTimeout(() => {
+        b.orig.classList.remove('is-gravity-ghost');
+        b.el.remove();
+      }, 480);
+    });
+  }
+
+  if (gravBtn) {
+    gravBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (gravActive) restoreGravity();
+      else startGravity();
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeLightbox();
+      restoreGravity();
+    }
+  });
+
+  /* === 8. Feature 7: Mini 3D Spinning Vinyl Player (Fred again.. Official 30s Previews + Offline Fallback) === */
+  const vinylWrap = document.getElementById('toy-vinyl');
+  const vinylBtn = document.getElementById('vinyl-disc-btn');
+  const vinylDisc = document.getElementById('vinyl-disc');
+  const vinylTitle = document.getElementById('vinyl-title');
+  const vinylNext = document.getElementById('vinyl-next');
+
+  if (vinylWrap && vinylBtn && vinylDisc && vinylTitle) {
+    const TRACKS = [
+      {
+        name: 'ten · Fred again..',
+        url: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6b/86/68/6b86686b-fbb8-da95-6055-b62205f3bd5f/mzaf_5392422244522832314.plus.aac.p.m4a',
+        bpm: 124,
+        chords: [[261.63, 329.63, 392.00, 493.88], [220.00, 261.63, 329.63, 392.00]]
+      },
+      {
+        name: 'places to be · Fred again..',
+        url: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ac/1b/53/ac1b5360-b21e-03ea-1b1e-521b639bacde/mzaf_2846918887557277185.plus.aac.p.m4a',
+        bpm: 132,
+        chords: [[293.66, 349.23, 440.00, 523.25], [196.00, 246.94, 293.66, 349.23]]
+      },
+      {
+        name: 'Loving Arms · Fred again..',
+        url: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/99/04/32/99043280-6a8c-1635-2342-374afe36a702/mzaf_442208277370353853.plus.aac.p.m4a',
+        bpm: 122,
+        chords: [[174.61, 220.00, 261.63, 329.63], [261.63, 329.63, 392.00, 493.88]]
+      }
+    ];
+
+    const audioEl = new Audio();
+    audioEl.loop = true;
+    audioEl.preload = 'none';
+    audioEl.volume = 0.65;
+    let loadedUrl = '';
+    let useFallback = false;
+
+    let trackIdx = 0;
+    let playing = false;
+    let actx = null;
+    let masterGain = null;
+    let seqTimer = 0;
+    let step = 0;
+    let rate = 1.0;
+    let spinDeg = 0;
+    let spinRaf = 0;
+    let spinLast = 0;
+    let scratching = false;
+    let scratchMoved = false;
+    let scratchLastY = 0;
+
+    function applyPlaybackRate(nextRate) {
+      rate = nextRate;
+      audioEl.preservesPitch = false;
+      audioEl.mozPreservesPitch = false;
+      audioEl.webkitPreservesPitch = false;
+      audioEl.playbackRate = rate;
+    }
+
+    function ensureAudio() {
+      if (actx) return true;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      actx = new AC();
+      masterGain = actx.createGain();
+      masterGain.gain.value = 0.14;
+      const lp = actx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.value = 1650;
+      masterGain.connect(lp);
+      lp.connect(actx.destination);
+      return true;
+    }
+
+    function playNote(freq, dur, vol, type) {
+      if (!actx || !freq) return;
+      const t = actx.currentTime;
+      const osc = actx.createOscillator();
+      const g = actx.createGain();
+      osc.type = type || 'triangle';
+      osc.frequency.setValueAtTime(freq * rate, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(vol, t + 0.045);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      osc.connect(g);
+      g.connect(masterGain);
+      osc.start(t);
+      osc.stop(t + dur + 0.05);
+    }
+
+    function tickSeq() {
+      if (!playing || !useFallback) return;
+      const tr = TRACKS[trackIdx];
+      const bar = Math.floor(step / 4) % tr.chords.length;
+      const beat = step % 4;
+      const beatDur = (60 / tr.bpm) / Math.max(0.55, rate);
+      if (beat === 0) {
+        tr.chords[bar].forEach((f, idx) => playNote(f, beatDur * 3.6, 0.08, idx % 2 ? 'sine' : 'triangle'));
+      }
+      step++;
+      seqTimer = setTimeout(tickSeq, beatDur * 1000);
+    }
+
+    function startFallback() {
+      useFallback = true;
+      clearTimeout(seqTimer);
+      if (ensureAudio() && actx.state === 'suspended') actx.resume();
+      tickSeq();
+    }
+
+    function spinLoop(now) {
+      if (!playing) { spinRaf = 0; return; }
+      const dt = Math.min(0.05, (now - spinLast) * 0.001 || 0.016);
+      spinLast = now;
+      spinDeg = (spinDeg + dt * 200 * rate) % 360;
+      vinylDisc.style.transform = `rotate(${spinDeg.toFixed(1)}deg)`;
+      spinRaf = requestAnimationFrame(spinLoop);
+    }
+
+    function setPlaying(next) {
+      playing = next;
+      vinylWrap.classList.toggle('is-playing', playing);
+      vinylBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+      clearTimeout(seqTimer);
+
+      if (playing) {
+        useFallback = false;
+        const tr = TRACKS[trackIdx];
+        if (loadedUrl !== tr.url) {
+          audioEl.src = tr.url;
+          loadedUrl = tr.url;
+          audioEl.currentTime = 0;
+        }
+        applyPlaybackRate(rate);
+        const p = audioEl.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(() => { if (playing) startFallback(); });
+        }
+        spinLast = performance.now();
+        if (!spinRaf) spinRaf = requestAnimationFrame(spinLoop);
+      } else {
+        audioEl.pause();
+        if (actx && actx.state === 'running') actx.suspend();
+      }
+    }
+
+    vinylBtn.addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      scratching = true;
+      scratchMoved = false;
+      scratchLastY = e.clientY;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!scratching) return;
+      const dy = e.clientY - scratchLastY;
+      if (Math.abs(dy) > 4) scratchMoved = true;
+      if (scratchMoved && playing) {
+        applyPlaybackRate(Math.max(0.65, Math.min(1.55, 1.0 - dy * 0.012)));
+      }
+    }, { passive: true });
+    window.addEventListener('pointerup', () => {
+      if (!scratching) return;
+      const wasDrag = scratchMoved;
+      scratching = false;
+      applyPlaybackRate(1.0);
+      if (!wasDrag) setPlaying(!playing);
+    });
+
+    if (vinylNext) {
+      vinylNext.addEventListener('click', (e) => {
+        e.stopPropagation();
+        trackIdx = (trackIdx + 1) % TRACKS.length;
+        step = 0;
+        vinylTitle.textContent = TRACKS[trackIdx].name;
+        loadedUrl = '';
+        if (playing) {
+          audioEl.pause();
+          setPlaying(true);
+        }
+      });
+    }
+  }
 })();
 </script>
 
